@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoPakedi</title>
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+</head>
+<body>
+    <nav class="navbar bg-body-tertiary">
+  <div class="container">
+    <div class="row w-100 align-items-center">    
+      <div class="col-md-3 d-flex align-items-center">
+        <img src="assets/images/logo.png" height="24" class="ms-3">
+        <span class="ms-2 text-success"><b>Tokopakedi</b></span>
+      </div>
+      <div class="col-md-6 text-center">
+        <span class="fw-bold text-success">Kategori</span>
+        <input type="text" placeholder="Cari Di Tokopakedi" class="form-control d-inline-block w-50 ms-2">
+      </div>
+      <div class="col-md-3">
+        <form class="d-flex" role="search">
+          <button class="btn btn-outline-success me-2" type="submit">Masuk</button>
+          <button class="btn btn-success" type="submit">Daftar</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+<div class="container mt-4 border-success align-items-center bg-white">
+    <div>
+        <small>Home > Komputer & Laptop > Ultrabook > <span class="text-success"><b>Asus Zenbook Pro DUO UX482 Touch i7 14.0 FHD 8GB 512GB ssd W10 - SSD 1TB, 8GB</b></span></small>
+    </div>
+    <div class="row m-5">
+        <div class="col-4">
+            <img src="assets/images/laptop1.jpg" alt="" class="w-100" id="gambarUtama" >
+            <div class="row mt-3">
+                <div class="col-4">
+                    <img src="assets/images/laptop1.jpg" alt="" class="w-100 border" id="gambar1">
+                </div>
+                <div class="col-4">
+                    <img src="assets/images/laptop2.jpg" alt="" class="w-100 border" id="gambar2">
+                </div>
+                <div class="col-4">
+                    <img src="assets/images/laptop3.jpg" alt="" class="w-100 border" id="gambar3">
+                </div>
+
+            </div>
+        </div>
+        <div class="col-4">
+            <h5>Asus Zenbook Pro DUO UX482 Touch i7 1165G7 14.0 FHD 8GB 512GB ssd W10 - SSD 1TB, 8 gb</h5>
+            <p>Terjual 10 5(4 Rating)</p>
+            <h5 class="text-success">Rp 19.000.000</h5>
+            <hr>
+            <h5>Pilih Ukuran :</h5>
+            <button type="button" class="btn btn-secondary" id="button1">SSD 1 TB</button>
+            <button type="button" class="btn btn-success" id="button2">SSD 512 GB</button><hr>
+            <p>Etalase: ASUS NB SLiM / SEMi SLiM Laptop
+<br>
+<b>ASUS ZENBOOK DUO TOUCH UX482EA i7 1165G7</b></p><br>
+<p>ASUS ZenBook Duo 14 UX482EA
+Intel Evo Platform
+Intel Core i7-1165G7,
+14” FHD NanoEdge Touch Display,
+VGA Intel Iris Xe Graphics
+8GB / 16GB RAM DDR4,
+512GB / 1TB PCIe SSD,
+Innovative ScreenPad Plus,
+Windows 10 upgrade able WINDOWS 11</p>
+<p><span><b>KELENGKAPAN :</b></span><br>
+UNIT <br>
+CHARGER <br>
+DUS <br>
+TAS LAPTOP</p><br>
+<p><span class="text-warning">NEW 100% Original</span><br>
+Garansi Distributor @1Thn</p>
+        </div>
+        <div class="col-4 border ps-4">
+            <h6 class="mt-2">Atur jumlah dan catatan</h6>
+            <h2>SSD 512 GB,8 GB</h2>
+             <div class="number-input">
+    <button class="decrement">-</button>
+    <input type="text" id="number" value="4" readonly>
+    <button class="increment">+</button>
+    <h6>Stok : <span class="text-warning">Sisa 6</span> </h6>
+    <h6>Subtotal : <span class="text-success">114000000</span> </h6> <hr>
+    <button type="button" class="text-success btn btn-white" disabled>Beli Langsung</button>
+    <button type="button" class="btn btn-success text-white" disabled>+ Keranjang</button>
+  </div>
+  <footer class="bg-success text-white fixed-bottom">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            Selamat Berbelanja, happy shop! © AndrewArthaWijaya - 2025
+        </marquee>
+    </footer>
+  
+  
+  <script src="assets/js/jquery.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+   
+   <script>
+document.addEventListener("DOMContentLoaded", function() {
+    // --- GANTI GAMBAR ---
+    const gambarUtama = document.getElementById("gambarUtama");
+    document.getElementById("gambar1").addEventListener("click", () => {
+        gambarUtama.src = "assets/images/laptop1.jpg";
+    });
+    document.getElementById("gambar2").addEventListener("click", () => {
+        gambarUtama.src = "assets/images/laptop2.jpg";
+    });
+    document.getElementById("gambar3").addEventListener("click", () => {
+        gambarUtama.src = "assets/images/laptop3.jpg";
+    });
+
+    // --- VARIAN & HARGA ---
+    const btn1tb = document.getElementById("button1");
+    const btn512 = document.getElementById("button2");
+    const hargaEl = document.querySelector(".col-4 h5.text-success"); // harga di tengah
+    const varianEl = document.querySelector(".col-4.border h2");      // varian di kanan
+
+    let hargaSatuan = 14000000; // default 512 GB
+    let stok = 6;
+
+    btn1tb.addEventListener("click", function() {
+        hargaSatuan = 19000000;
+        hargaEl.textContent = "Rp " + hargaSatuan.toLocaleString("id-ID");
+        varianEl.textContent = "SSD 1 TB, 8 GB";
+        updateSubtotal();
+        btn1tb.classList.add("btn-success");
+        btn1tb.classList.remove("btn-secondary");
+        btn512.classList.remove("btn-success");
+        btn512.classList.add("btn-secondary");
+    });
+
+    btn512.addEventListener("click", function() {
+        hargaSatuan = 14000000;
+        hargaEl.textContent = "Rp " + hargaSatuan.toLocaleString("id-ID");
+        varianEl.textContent = "SSD 512 GB, 8 GB";
+        updateSubtotal();
+        btn512.classList.add("btn-success");
+        btn512.classList.remove("btn-secondary");
+        btn1tb.classList.remove("btn-success");
+        btn1tb.classList.add("btn-secondary");
+    });
+
+    // --- JUMLAH & SUBTOTAL ---
+    const decrementBtn = document.querySelector(".decrement");
+    const incrementBtn = document.querySelector(".increment");
+    const numberInput  = document.getElementById("number");
+    const subtotalEl   = document.querySelector(".col-4.border h6 span.text-success");
+    const btnBeli      = document.querySelector(".col-4.border button.text-success");
+    const btnKeranjang = document.querySelector(".col-4.border button.btn-success");
+
+    function updateSubtotal() {
+        let jumlah = parseInt(numberInput.value);
+        subtotalEl.textContent = (jumlah * hargaSatuan).toLocaleString("id-ID");
+        if (jumlah > 0 && jumlah <= stok) {
+            btnBeli.disabled = false;
+            btnKeranjang.disabled = false;
+        } else {
+            btnBeli.disabled = true;
+            btnKeranjang.disabled = true;
+        }
+    }
+
+    decrementBtn.addEventListener("click", function() {
+        let jumlah = parseInt(numberInput.value);
+        if (jumlah > 1) {
+            numberInput.value = jumlah - 1;
+            updateSubtotal();
+        }
+    });
+
+    incrementBtn.addEventListener("click", function() {
+        let jumlah = parseInt(numberInput.value);
+        if (jumlah < stok) {
+            numberInput.value = jumlah + 1;
+            updateSubtotal();
+        } else {
+            alert("Stok tidak mencukupi!");
+        }
+    });
+
+    // --- INIT ---
+    updateSubtotal();
+});
+</script>
+
+</script>
+
+</body>
+</html>
